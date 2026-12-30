@@ -1,0 +1,31 @@
+{
+  "pool": "../insaaf-finetune-vs-rag/data/qa_clean_v2.jsonl",
+  "pool_pairs": 722,
+  "rejected": {
+    "no_grounded_discriminating_key": 463,
+    "too_close_to_original_eval": 79,
+    "key_kind_does_not_answer_the_question": 37,
+    "deictic_no_antecedent": 32,
+    "meta_question": 16,
+    "evidence_states_competing_figures": 14,
+    "key_already_in_the_question": 8,
+    "malformed_question": 7,
+    "answer_key_already_used_by_another_question": 5
+  },
+  "pages_with_a_candidate": 37,
+  "questions_written": 32,
+  "per_page": 1,
+  "key_kinds": {
+    "statute_ref": 12,
+    "amount": 7,
+    "duration": 7,
+    "act_name": 4,
+    "count": 1,
+    "percent": 1
+  },
+  "thresholds": {
+    "max_eval_similarity": 0.65,
+    "max_key_pages": 6
+  },
+  "caveat": "Questions were generated FROM the page they test and may share its vocabulary. Score this file separately from questions.jsonl and compare hit@k; a large gap is vocabulary bias, not retrieval quality."
+}
