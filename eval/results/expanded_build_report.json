@@ -1,5 +1,5 @@
 {
-  "pool": "../insaaf-finetune-vs-rag/data/qa_clean_v2.jsonl",
+  "pool": "eval/data/qa_pool_v2.jsonl",
   "pool_pairs": 722,
   "rejected": {
     "no_grounded_discriminating_key": 463,

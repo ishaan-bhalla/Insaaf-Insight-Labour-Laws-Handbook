@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
+from eval.evalstats import mcnemar_exact, verdict, wilson
 from main import (CHUNK_OVERLAP, CHUNK_SIZE, EMBED_MODEL, TOP_K,
                   answer_with_stats, get_vector_store)
 
@@ -38,36 +39,6 @@ def normalise(text: str) -> str:
     for odd, plain in (("\u202f", " "), ("\u00a0", " "), ("\u2009", " "), ("\u2011", "-"), ("\u2010", "-")):
         text = text.replace(odd, plain)
     return " ".join(text.split()).lower()
-
-
-def wilson(k: int, n: int) -> tuple[float, float]:
-    """95% Wilson score interval. Normal-approximation CIs are badly wrong near 0 and 1,
-    and this eval lives near 1, so use Wilson rather than k/n +/- 1.96*sqrt(p(1-p)/n)."""
-    if n == 0:
-        return (0.0, 0.0)
-    from math import sqrt
-    z, p = 1.96, k / n
-    d = 1 + z * z / n
-    centre = (p + z * z / (2 * n)) / d
-    half = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return (round(max(0.0, centre - half), 3), round(min(1.0, centre + half), 3))
-
-
-def mcnemar_exact(gained: int, lost: int) -> float:
-    """Two-sided exact McNemar p-value for paired binary outcomes on the same questions.
-
-    Only the discordant pairs carry information: questions both runs get right (or both
-    get wrong) say nothing about which run is better. With few discordant pairs the test
-    cannot reach significance at all -- 5 one-directional flips give p=0.0625, so a
-    24-question set whose baseline fails 3 cannot demonstrate ANY retrieval improvement.
-    That is a property of the eval set's size, not of the change being tested.
-    """
-    from math import comb
-    n = gained + lost
-    if n == 0:
-        return 1.0
-    k = min(gained, lost)
-    return min(2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n, 1.0)
 
 
 def compare_to_previous(rows: list, results_dir: str, this_file: str) -> dict | None:
@@ -94,8 +65,7 @@ def compare_to_previous(rows: list, results_dir: str, this_file: str) -> dict | 
         "lost": lost,
         "delta": len(gained) - len(lost),
         "mcnemar_p": round(p, 4),
-        "verdict": ("significant at p<0.05" if p < 0.05
-                    else "NOT distinguishable from noise -- do not report as an improvement"),
+        "verdict": verdict(p),
     }
 
 

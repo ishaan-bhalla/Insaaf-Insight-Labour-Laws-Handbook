@@ -29,7 +29,6 @@ import json
 import os
 import sys
 import warnings
-from math import comb
 
 warnings.filterwarnings("ignore")
 
@@ -37,18 +36,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
+from eval.evalstats import mcnemar_exact
+
 PDF_PATH = "A Handbook on Employee Relations and Labour Laws in India.pdf"
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-
-
-def mcnemar_exact(gained: int, lost: int) -> float:
-    """Two-sided exact McNemar. Only the questions whose outcome flipped carry information, so a
-    config that gains 8 and loses 1 is tested on 9 observations, not on 56."""
-    n = gained + lost
-    if n == 0:
-        return 1.0
-    k = min(gained, lost)
-    return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
 
 
 def main() -> None:

@@ -10,11 +10,17 @@ as a script rather than by hand -- a hand-written set cannot be audited or regen
 
 Where the pool comes from
 -------------------------
-../insaaf-finetune-vs-rag/data/qa_clean_v2.jsonl: 722 pairs generated page-by-page from this same
-handbook by gpt-oss:20b, already through that repo's stub / meta-question / circularity /
-near-duplicate filters, and already carrying max_eval_similarity against the original 24. Each
-pair carries the page it came from, so the gold label is correct by construction rather than by
-anyone's judgement.
+eval/data/qa_pool_v2.jsonl: 722 pairs generated page-by-page from this same handbook by
+gpt-oss:20b, already through the stub / meta-question / circularity / near-duplicate filters of
+the sibling insaaf-finetune-vs-rag repo, and already carrying max_eval_similarity against the
+original 24. Each pair carries the page it came from, so the gold label is correct by
+construction rather than by anyone's judgement.
+
+The pool is committed here (328 KB) rather than read across a sibling checkout. It was generated
+in insaaf-finetune-vs-rag, where that pipeline lives and where it should be regenerated, but a
+default of ../insaaf-finetune-vs-rag/... makes this script silently un-runnable for anyone who
+cloned only this repo, and makes the eval set un-auditable without a second checkout. Pass --pool
+to point at a freshly generated one.
 
 What this script does NOT give you
 ----------------------------------
@@ -28,7 +34,8 @@ stronger than a key derived from the model's prose answer alone -- but it is not
 key. Spot-check before quoting any number from this set in public.
 
 Usage:
-    python eval/build_expanded.py --pool ../insaaf-finetune-vs-rag/data/qa_clean_v2.jsonl
+    python eval/build_expanded.py                  # the committed pool
+    python eval/build_expanded.py --pool <path>    # a freshly generated one
 """
 from __future__ import annotations
 
@@ -237,9 +244,18 @@ def extract_keys(answer: str, evidence: str) -> list[tuple[str, str]]:
     return found
 
 
+def rel_to_repo(path: str) -> str:
+    """Path relative to the repo root, falling back to the basename for anything outside it."""
+    try:
+        return str(pathlib.Path(path).resolve().relative_to(HERE.parent))
+    except ValueError:
+        return pathlib.Path(path).name
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pool", required=True, help="qa_clean_v2.jsonl from the fine-tune-vs-RAG repo")
+    ap.add_argument("--pool", default=str(HERE / "data" / "qa_pool_v2.jsonl"),
+                    help="generated QA pairs with page, evidence and max_eval_similarity")
     ap.add_argument("--out", default=str(HERE / "questions_expanded.jsonl"))
     ap.add_argument("--report", default=str(HERE / "results" / "expanded_build_report.json"))
     ap.add_argument("--max-eval-similarity", type=float, default=0.65,
@@ -381,7 +397,9 @@ def main() -> None:
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
 
     report = {
-        "pool": args.pool,
+        # Repo-relative, never the absolute path: the default is built from __file__, so recording
+        # it verbatim would write "/Users/<name>/..." into a file that gets pushed.
+        "pool": rel_to_repo(args.pool),
         "pool_pairs": len(pool),
         "rejected": dict(rejected.most_common()),
         "pages_with_a_candidate": len(by_page),
