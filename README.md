@@ -104,12 +104,12 @@ The misses are worth reading: two answers used outside knowledge rather than the
 
 **Treat every figure above as wide.** On 24 questions the 95% interval around 19/24 runs from 0.60 to 0.91, and a paired McNemar test needs 6 questions to change direction before any difference clears p < 0.05. [`eval/README.md`](eval/README.md) works through what that rules out, the main casualty being retrieval tuning: on this file the baseline fails only 3 questions, so fixing all of them caps out at p = 0.25.
 
-Pooling the expanded file fixes the power problem and settles one worry along the way. Those questions were generated *from* the pages they test, so they might have shared page vocabulary and flattered retrieval; measured, they are the **harder** half (hit@3 22/32, against the hand-written set's 21/24). Together the two files give 56 fact questions with 13 baseline failures instead of 3, so a retrieval change is finally testable. Tested, the leading candidate still does not clear the bar: `400/80 k=5` was picked on the original 24, and on the 32 held-out questions it gains 5 and loses 1, **p = 0.22**. The two configs that do reach a nominal p < 0.05 on the pooled set are the best of 11 tried, which Bonferroni puts back at p ≈ 0.43. **The retrieval defaults are therefore unchanged**, and the next step is more held-out questions, not another sweep.
+Pooling the expanded file fixes the power problem and settles one worry along the way. Those questions were generated *from* the pages they test, so they might have shared page vocabulary and flattered retrieval; measured, they are the **harder** half (hit@3 23/32, against the hand-written set's 21/24). Together the two files give 56 fact questions with 12 baseline failures instead of 3, so a retrieval change is finally testable. Tested, the leading candidate does not come close: `400/80 k=5` was picked on the original 24, and on the 32 held-out questions it gains 4 and loses 1, **p = 0.38**. Nor does anything else — **not one of the 11 configurations tried reaches even a nominal p < 0.05**, before Bonferroni is applied at all. **The retrieval defaults are therefore unchanged**, and the next step is more held-out questions, not another sweep.
 
 ## 5. Limitations
 
 - **One document.** It only knows this handbook, which predates India's 2019-2020 labour codes (the file dates from 2014, and the latest year it mentions is 2006). It can't speak to later law, other statutes or case law.
-- **Small eval set, quantifiably so.** 30 hand-written questions plus 32 generated ones, 56 fact questions in all (a script checks every supporting snippet appears on its gold page). Six questions must flip before a paired test reaches p < 0.05; the expansion took the baseline's failures from 3 to 13, so that is now reachable, but the leading retrieval candidate still comes in at p = 0.22 on held-out questions. The generated half also skews to pages stating a figure or a citation, because no reliable answer key can be machine-derived from a prose answer, so pages of pure prose remain untested.
+- **Small eval set, quantifiably so.** 30 hand-written questions plus 32 generated ones, 56 fact questions in all (a script checks every supporting snippet appears on its gold page). Six questions must flip before a paired test reaches p < 0.05; the expansion took the baseline's failures from 3 to 12, so that is now reachable, but the leading retrieval candidate still comes in at p = 0.38 on held-out questions. The generated half also skews to pages stating a figure or a citation, because no reliable answer key can be machine-derived from a prose answer, so pages of pure prose remain untested.
 - **Retrieval can miss.** Only the 3 most similar chunks are used. A question phrased differently from the handbook may retrieve the wrong passages, and the answer is only as good as those passages.
 - **Page citations come from retrieval, not the model.** The listed pages are what was retrieved; the model can still misread them.
 - **Not legal advice.** It's an information tool.
@@ -158,13 +158,13 @@ Three findings from that work are written up in [`eval/README.md`](eval/README.m
   every known failure still only reaches p = 0.25 — which is why the defaults were left
   alone despite a sweep finding a 24/24 configuration.
 - **Expanding it lifted the ceiling but did not vindicate the candidate.** 56 pooled
-  questions, 13 baseline failures, so the test is now possible. `400/80 k=5` — chosen on
-  the original 24, and therefore cleanly testable on the 32 that came later — gains 5 and
-  loses 1 on them, **p = 0.22**. Two configs do reach a nominal p < 0.05 on the pooled
-  set, but they are the best of 11 tried and Bonferroni returns them to p ≈ 0.43. The
-  defaults are still unchanged, now for a measured reason rather than a structural one.
-  Worth noting against the obvious objection: the generated questions are the *harder*
-  half (hit@3 22/32 vs 21/24), so they are not inflating anything.
+  questions, 12 baseline failures, so the test is now possible. `400/80 k=5` — chosen on
+  the original 24, and therefore cleanly testable on the 32 that came later — gains 4 and
+  loses 1 on them, **p = 0.38**. No configuration on the pooled set reaches even a nominal
+  p < 0.05, so multiplicity never has to be argued about. The defaults are still
+  unchanged, now for a measured reason rather than a structural one. Worth noting against
+  the obvious objection: the generated questions are the *harder* half (hit@3 23/32 vs
+  21/24), so they are not inflating anything.
 - **A dependency bump moves the headline number by itself.** `pypdf` 6.2.0 and 7.4.2
   extract this PDF differently, which alone shifts hit@3 between 21/24 and 22/24 with no
   code change at all.

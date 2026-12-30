@@ -47,7 +47,7 @@ single one of them is `gained=3, lost=0`, which is **p = 0.25**. A perfect 24/24
 statistically distinguishable from the 21/24 it replaced.
 
 **Pooling in `questions_expanded.jsonl` lifts that ceiling.** On the 56 questions together
-the baseline fails **13**, so six one-directional flips are now reachable and a retrieval
+the baseline fails **12**, so six one-directional flips are now reachable and a retrieval
 change can, for the first time, be tested rather than just scored. What the expansion does
 not do is make a change *true* -- see "What the expanded set actually showed" below.
 
@@ -90,7 +90,7 @@ it is. They do not. They are the **harder** half:
 | Question file | hit@3 | |
 |---|---|---|
 | `questions.jsonl` (hand-written) | 21/24 | 87.5% |
-| `questions_expanded.jsonl` (generated) | 22/32 | 68.8% |
+| `questions_expanded.jsonl` (generated) | 23/32 | 71.9% |
 
 The expansion therefore does not flatter the retriever, and the two files can be read
 together. `run_eval.py` and `sweep_retrieval.py` both still report them separately, so
@@ -101,22 +101,23 @@ default on the pooled 56:
 
 | Config | hit@k | Gained | Lost | p | |
 |---|---|---|---|---|---|
-| 300/60 k=5 | 51/56 | 10 | 2 | 0.039 | best of the grid |
-| 400/80 k=5 | 50/56 | 8 | 1 | 0.039 | the candidate the old 24 picked |
-| 1000/200 k=5 | 48/56 | 5 | 0 | 0.063 | |
-| 600/120 k=5 | 49/56 | 9 | 3 | 0.146 | |
-| **1000/200 k=3** | **43/56** | — | — | — | **production default** |
+| 300/60 k=5 | 51/56 | 9 | 2 | 0.065 | best of the grid |
+| 400/80 k=5 | 50/56 | 7 | 1 | 0.070 | the candidate the old 24 picked |
+| 600/120 k=5 | 50/56 | 9 | 3 | 0.146 | |
+| 1000/200 k=5 | 48/56 | 4 | 0 | 0.125 | |
+| **1000/200 k=3** | **44/56** | — | — | — | **production default** |
 
-Two configs reach a nominal p < 0.05. **Neither is adopted, for two separate reasons.**
+**Not one of the 11 configurations reaches even a nominal p < 0.05**, and two separate
+reasons would still rule out the leaders if one had.
 
-1. **Multiplicity.** Those are the best two of 11 configurations tried on the same
-   questions. Bonferroni puts both at p ≈ 0.43, and reporting the maximum of a sweep as if
-   it were a single pre-specified test is the selection error this whole file exists to
-   avoid.
+1. **Multiplicity.** The best of 11 configurations tried on the same questions is not a
+   single pre-specified test. Bonferroni multiplies a nominal p by 11, so the grid's best
+   result at p = 0.065 lands near 0.72. Reporting the maximum of a sweep as though it were
+   planned in advance is the selection error this whole file exists to avoid.
 2. **The one clean test fails.** `400/80 k=5` was chosen on `questions.jsonl` *before*
    these 32 existed, which makes the expanded file genuine held-out data for it. Scored on
-   those 32 alone: 22/32 → 26/32, gained 5, lost 1, **p = 0.22**. The one comparison here
-   with no selection problem does not clear significance.
+   those 32 alone: 23/32 → 26/32, gained 4, lost 1, **p = 0.38**. The one comparison here
+   with no selection problem does not come close.
 
 So the defaults in `main.py` stay where they are, as the comment there says. The position
 has improved though: the question is now *testable*, the leading candidate is identified,
@@ -165,6 +166,36 @@ Three things to hold against this file:
   7 amounts, 7 durations, 4 act names, 1 percentage, 1 count. Pages whose facts are prose
   are absent, and adding them mechanically was tried and abandoned: the extractor produced
   fragments like `Overlapping of` and `Pulp and` that would mark correct answers wrong.
+
+## Three answer keys were wrong, and what that cost
+
+A hand audit of all 32 generated keys on 31 Dec 2026 checked each one against its gold
+page in the handbook PDF. Every key was present on the page it cited. Three were still
+defective, in ways only reading them catches:
+
+| id | Defect | Effect on the score |
+|---|---|---|
+| `e08` | Key was `5 hours`. The handbook says the total period of work inclusive of rest interval is **10.5 hours**; `5 hours` belongs to the neighbouring s.55 rest-interval sentence | Graded a **wrong answer as correct**. It did not change the published number only because the model happened to answer "10.5 hours", and `5 hours` is a substring of that |
+| `e09` | Key was `14 years`; the model answered "has not completed his **14th year** of age", which is right and does not substring-match | **False negative** — the score was one too low |
+| `e17` | *"Is the employer's contribution the same as the employee's?"* is a yes/no question keyed on `12%`, so a correct "yes, they are the same" would score wrong | Latent. The model answered with ESI rates and was wrong anyway, so it never bit |
+
+`e08` and `e09` were fixed by correcting the keys. `e17` could not be: a yes/no question
+has no good key under substring matching, so **the question itself was reworded** to ask
+for the figure. That makes the expanded file as of 31 Dec a slightly different instrument
+from the one `run_2026-12-30.json` was scored on, which is why both run files are kept.
+
+Re-scoring the *same recorded answers* with the corrected keys moves the expanded file
+from 21/32 to 22/32 — that is the isolated cost of the two key bugs. A fresh run with the
+reworded `e17` gives 23/32, and pooled **43/56 accuracy, 44/56 hit@3** (was 41/56 and
+43/56). `run_eval.py`'s own paired test calls the +2 `p = 0.5`, which is correct and worth
+reading carefully: these are **scoring corrections, not a system improvement**, and
+nothing about the retriever or the model changed between the two runs.
+
+The general lesson is the one the build gates were written for and still missed. A key
+can be present on the right page, of the right kind, and unique, and still not answer the
+question that was asked. The gates in `build_expanded.py` are syntactic; this failure is
+semantic, and 32 questions is small enough that reading them is cheap. Do that before
+publishing any number from a generated set.
 
 ## Metrics, and one that used to mislead
 
