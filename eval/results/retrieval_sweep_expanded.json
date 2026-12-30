@@ -1,0 +1,1387 @@
+{
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "pages": 96,
+  "question_files": [
+    "eval/questions.jsonl",
+    "eval/questions_expanded.jsonl"
+  ],
+  "fact_questions": 56,
+  "results": [
+    {
+      "chunk_size": 300,
+      "chunk_overlap": 60,
+      "k": 3,
+      "mmr": false,
+      "chunks": 779,
+      "hit_at_k": "47/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "21/24",
+        "questions_expanded.jsonl": "26/32"
+      },
+      "misses": [
+        {
+          "id": "q02",
+          "retrieved": [
+            26,
+            28
+          ],
+          "gold": [
+            10
+          ]
+        },
+        {
+          "id": "q09",
+          "retrieved": [
+            34,
+            35
+          ],
+          "gold": [
+            33
+          ]
+        },
+        {
+          "id": "q16",
+          "retrieved": [
+            55,
+            57
+          ],
+          "gold": [
+            56
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            4,
+            30,
+            32
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e05",
+          "retrieved": [
+            9,
+            78,
+            81
+          ],
+          "gold": [
+            11
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            48,
+            62,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e10",
+          "retrieved": [
+            27,
+            58,
+            71
+          ],
+          "gold": [
+            33
+          ]
+        },
+        {
+          "id": "e17",
+          "retrieved": [
+            47,
+            49,
+            56
+          ],
+          "gold": [
+            48
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            26,
+            30,
+            46
+          ],
+          "gold": [
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 300,
+      "chunk_overlap": 60,
+      "k": 5,
+      "mmr": false,
+      "chunks": 779,
+      "hit_at_k": "51/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "23/24",
+        "questions_expanded.jsonl": "28/32"
+      },
+      "misses": [
+        {
+          "id": "q09",
+          "retrieved": [
+            34,
+            35
+          ],
+          "gold": [
+            33
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            4,
+            30,
+            32
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            48,
+            49,
+            62,
+            67,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e10",
+          "retrieved": [
+            2,
+            27,
+            58,
+            71,
+            73
+          ],
+          "gold": [
+            33
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            26,
+            30,
+            33,
+            36,
+            46
+          ],
+          "gold": [
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 400,
+      "chunk_overlap": 80,
+      "k": 3,
+      "mmr": false,
+      "chunks": 584,
+      "hit_at_k": "47/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "23/24",
+        "questions_expanded.jsonl": "24/32"
+      },
+      "misses": [
+        {
+          "id": "q16",
+          "retrieved": [
+            55,
+            57
+          ],
+          "gold": [
+            56
+          ]
+        },
+        {
+          "id": "e02",
+          "retrieved": [
+            2,
+            7,
+            84
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            4,
+            30,
+            32
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            44,
+            49,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e09",
+          "retrieved": [
+            10,
+            26,
+            27
+          ],
+          "gold": [
+            28
+          ]
+        },
+        {
+          "id": "e15",
+          "retrieved": [
+            50,
+            51
+          ],
+          "gold": [
+            44
+          ]
+        },
+        {
+          "id": "e17",
+          "retrieved": [
+            49,
+            56
+          ],
+          "gold": [
+            48
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            30,
+            46,
+            50
+          ],
+          "gold": [
+            51
+          ]
+        },
+        {
+          "id": "e25",
+          "retrieved": [
+            68,
+            74,
+            84
+          ],
+          "gold": [
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 400,
+      "chunk_overlap": 80,
+      "k": 5,
+      "mmr": false,
+      "chunks": 584,
+      "hit_at_k": "50/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "24/24",
+        "questions_expanded.jsonl": "26/32"
+      },
+      "misses": [
+        {
+          "id": "e02",
+          "retrieved": [
+            2,
+            7,
+            76,
+            81,
+            84
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            4,
+            30,
+            32
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            44,
+            49,
+            50,
+            59,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e15",
+          "retrieved": [
+            50,
+            51,
+            52
+          ],
+          "gold": [
+            44
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            30,
+            33,
+            46,
+            50,
+            73
+          ],
+          "gold": [
+            51
+          ]
+        },
+        {
+          "id": "e25",
+          "retrieved": [
+            56,
+            68,
+            74,
+            84
+          ],
+          "gold": [
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 500,
+      "chunk_overlap": 100,
+      "k": 3,
+      "mmr": false,
+      "chunks": 511,
+      "hit_at_k": "44/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "20/24",
+        "questions_expanded.jsonl": "24/32"
+      },
+      "misses": [
+        {
+          "id": "q02",
+          "retrieved": [
+            26,
+            27,
+            28
+          ],
+          "gold": [
+            10
+          ]
+        },
+        {
+          "id": "q09",
+          "retrieved": [
+            34,
+            35
+          ],
+          "gold": [
+            33
+          ]
+        },
+        {
+          "id": "q16",
+          "retrieved": [
+            55,
+            57
+          ],
+          "gold": [
+            56
+          ]
+        },
+        {
+          "id": "q21",
+          "retrieved": [
+            13,
+            43,
+            46
+          ],
+          "gold": [
+            75
+          ]
+        },
+        {
+          "id": "e01",
+          "retrieved": [
+            9,
+            81,
+            85
+          ],
+          "gold": [
+            2
+          ]
+        },
+        {
+          "id": "e02",
+          "retrieved": [
+            81,
+            84
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            30,
+            32
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            48,
+            67,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e17",
+          "retrieved": [
+            47,
+            56
+          ],
+          "gold": [
+            48
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            33,
+            46,
+            73
+          ],
+          "gold": [
+            51
+          ]
+        },
+        {
+          "id": "e25",
+          "retrieved": [
+            56,
+            73,
+            74
+          ],
+          "gold": [
+            64
+          ]
+        },
+        {
+          "id": "e29",
+          "retrieved": [
+            44,
+            45,
+            86
+          ],
+          "gold": [
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 500,
+      "chunk_overlap": 100,
+      "k": 5,
+      "mmr": false,
+      "chunks": 511,
+      "hit_at_k": "48/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "23/24",
+        "questions_expanded.jsonl": "25/32"
+      },
+      "misses": [
+        {
+          "id": "q09",
+          "retrieved": [
+            34,
+            35
+          ],
+          "gold": [
+            33
+          ]
+        },
+        {
+          "id": "e01",
+          "retrieved": [
+            9,
+            75,
+            81,
+            83,
+            85
+          ],
+          "gold": [
+            2
+          ]
+        },
+        {
+          "id": "e02",
+          "retrieved": [
+            2,
+            7,
+            81,
+            84
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            4,
+            30,
+            32,
+            83
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            48,
+            59,
+            67,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            33,
+            46,
+            62,
+            71,
+            73
+          ],
+          "gold": [
+            51
+          ]
+        },
+        {
+          "id": "e25",
+          "retrieved": [
+            56,
+            57,
+            73,
+            74,
+            84
+          ],
+          "gold": [
+            64
+          ]
+        },
+        {
+          "id": "e29",
+          "retrieved": [
+            7,
+            44,
+            45,
+            73,
+            86
+          ],
+          "gold": [
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 600,
+      "chunk_overlap": 120,
+      "k": 3,
+      "mmr": false,
+      "chunks": 423,
+      "hit_at_k": "46/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "21/24",
+        "questions_expanded.jsonl": "25/32"
+      },
+      "misses": [
+        {
+          "id": "q04",
+          "retrieved": [
+            55,
+            74,
+            80
+          ],
+          "gold": [
+            13
+          ]
+        },
+        {
+          "id": "q09",
+          "retrieved": [
+            34,
+            35
+          ],
+          "gold": [
+            33
+          ]
+        },
+        {
+          "id": "q16",
+          "retrieved": [
+            55,
+            57
+          ],
+          "gold": [
+            56
+          ]
+        },
+        {
+          "id": "e01",
+          "retrieved": [
+            9,
+            81,
+            85
+          ],
+          "gold": [
+            2
+          ]
+        },
+        {
+          "id": "e02",
+          "retrieved": [
+            2,
+            7,
+            81
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            30,
+            32
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            48,
+            59
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e09",
+          "retrieved": [
+            26,
+            27
+          ],
+          "gold": [
+            28
+          ]
+        },
+        {
+          "id": "e17",
+          "retrieved": [
+            47,
+            56
+          ],
+          "gold": [
+            48
+          ]
+        },
+        {
+          "id": "e25",
+          "retrieved": [
+            56,
+            58,
+            74
+          ],
+          "gold": [
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 600,
+      "chunk_overlap": 120,
+      "k": 5,
+      "mmr": false,
+      "chunks": 423,
+      "hit_at_k": "49/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "23/24",
+        "questions_expanded.jsonl": "26/32"
+      },
+      "misses": [
+        {
+          "id": "q09",
+          "retrieved": [
+            32,
+            34,
+            35
+          ],
+          "gold": [
+            33
+          ]
+        },
+        {
+          "id": "e01",
+          "retrieved": [
+            9,
+            81,
+            83,
+            85
+          ],
+          "gold": [
+            2
+          ]
+        },
+        {
+          "id": "e02",
+          "retrieved": [
+            2,
+            7,
+            73,
+            76,
+            81
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            30,
+            32,
+            83
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            48,
+            59,
+            72,
+            79
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e17",
+          "retrieved": [
+            46,
+            47,
+            56
+          ],
+          "gold": [
+            48
+          ]
+        },
+        {
+          "id": "e25",
+          "retrieved": [
+            56,
+            58,
+            68,
+            74,
+            84
+          ],
+          "gold": [
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 800,
+      "chunk_overlap": 160,
+      "k": 3,
+      "mmr": false,
+      "chunks": 318,
+      "hit_at_k": "45/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "23/24",
+        "questions_expanded.jsonl": "22/32"
+      },
+      "misses": [
+        {
+          "id": "q20",
+          "retrieved": [
+            73,
+            81
+          ],
+          "gold": [
+            75
+          ]
+        },
+        {
+          "id": "e01",
+          "retrieved": [
+            76,
+            81,
+            85
+          ],
+          "gold": [
+            2
+          ]
+        },
+        {
+          "id": "e02",
+          "retrieved": [
+            2,
+            81,
+            84
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            30,
+            32
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            48,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e09",
+          "retrieved": [
+            26,
+            27
+          ],
+          "gold": [
+            28
+          ]
+        },
+        {
+          "id": "e15",
+          "retrieved": [
+            50,
+            51,
+            52
+          ],
+          "gold": [
+            44
+          ]
+        },
+        {
+          "id": "e17",
+          "retrieved": [
+            47,
+            56
+          ],
+          "gold": [
+            48
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            33,
+            36,
+            44
+          ],
+          "gold": [
+            51
+          ]
+        },
+        {
+          "id": "e23",
+          "retrieved": [
+            33,
+            45
+          ],
+          "gold": [
+            62
+          ]
+        },
+        {
+          "id": "e26",
+          "retrieved": [
+            13,
+            45,
+            70
+          ],
+          "gold": [
+            69
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 800,
+      "chunk_overlap": 160,
+      "k": 5,
+      "mmr": false,
+      "chunks": 318,
+      "hit_at_k": "46/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "23/24",
+        "questions_expanded.jsonl": "23/32"
+      },
+      "misses": [
+        {
+          "id": "q20",
+          "retrieved": [
+            73,
+            74,
+            81
+          ],
+          "gold": [
+            75
+          ]
+        },
+        {
+          "id": "e01",
+          "retrieved": [
+            9,
+            76,
+            81,
+            85
+          ],
+          "gold": [
+            2
+          ]
+        },
+        {
+          "id": "e02",
+          "retrieved": [
+            2,
+            7,
+            73,
+            81,
+            84
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            30,
+            31,
+            32,
+            83
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            43,
+            48,
+            67,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e09",
+          "retrieved": [
+            26,
+            27
+          ],
+          "gold": [
+            28
+          ]
+        },
+        {
+          "id": "e15",
+          "retrieved": [
+            50,
+            51,
+            52
+          ],
+          "gold": [
+            44
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            33,
+            36,
+            44,
+            49,
+            70
+          ],
+          "gold": [
+            51
+          ]
+        },
+        {
+          "id": "e23",
+          "retrieved": [
+            33,
+            45,
+            46,
+            65
+          ],
+          "gold": [
+            62
+          ]
+        },
+        {
+          "id": "e26",
+          "retrieved": [
+            13,
+            35,
+            45,
+            64,
+            70
+          ],
+          "gold": [
+            69
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "k": 3,
+      "mmr": false,
+      "chunks": 264,
+      "hit_at_k": "43/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "21/24",
+        "questions_expanded.jsonl": "22/32"
+      },
+      "misses": [
+        {
+          "id": "q04",
+          "retrieved": [
+            55,
+            80,
+            86
+          ],
+          "gold": [
+            13
+          ]
+        },
+        {
+          "id": "q20",
+          "retrieved": [
+            73,
+            81
+          ],
+          "gold": [
+            75
+          ]
+        },
+        {
+          "id": "q21",
+          "retrieved": [
+            13,
+            44
+          ],
+          "gold": [
+            75
+          ]
+        },
+        {
+          "id": "e02",
+          "retrieved": [
+            2,
+            81,
+            84
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            30,
+            32
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            47,
+            48,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e15",
+          "retrieved": [
+            50,
+            51,
+            52
+          ],
+          "gold": [
+            44
+          ]
+        },
+        {
+          "id": "e17",
+          "retrieved": [
+            47,
+            56
+          ],
+          "gold": [
+            48
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            33,
+            44,
+            72
+          ],
+          "gold": [
+            51
+          ]
+        },
+        {
+          "id": "e23",
+          "retrieved": [
+            33,
+            46,
+            72
+          ],
+          "gold": [
+            62
+          ]
+        },
+        {
+          "id": "e24",
+          "retrieved": [
+            59,
+            64,
+            68
+          ],
+          "gold": [
+            63
+          ]
+        },
+        {
+          "id": "e26",
+          "retrieved": [
+            13,
+            45
+          ],
+          "gold": [
+            69
+          ]
+        },
+        {
+          "id": "e27",
+          "retrieved": [
+            70,
+            74,
+            75
+          ],
+          "gold": [
+            71
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "k": 5,
+      "mmr": false,
+      "chunks": 264,
+      "hit_at_k": "48/56",
+      "hit_at_k_per_file": {
+        "questions.jsonl": "22/24",
+        "questions_expanded.jsonl": "26/32"
+      },
+      "misses": [
+        {
+          "id": "q04",
+          "retrieved": [
+            46,
+            55,
+            74,
+            80,
+            86
+          ],
+          "gold": [
+            13
+          ]
+        },
+        {
+          "id": "q21",
+          "retrieved": [
+            13,
+            43,
+            44,
+            46
+          ],
+          "gold": [
+            75
+          ]
+        },
+        {
+          "id": "e02",
+          "retrieved": [
+            2,
+            73,
+            76,
+            81,
+            84
+          ],
+          "gold": [
+            6
+          ]
+        },
+        {
+          "id": "e03",
+          "retrieved": [
+            30,
+            32,
+            75
+          ],
+          "gold": [
+            8
+          ]
+        },
+        {
+          "id": "e06",
+          "retrieved": [
+            43,
+            47,
+            48,
+            49,
+            72
+          ],
+          "gold": [
+            12
+          ]
+        },
+        {
+          "id": "e15",
+          "retrieved": [
+            50,
+            51,
+            52
+          ],
+          "gold": [
+            44
+          ]
+        },
+        {
+          "id": "e19",
+          "retrieved": [
+            33,
+            44,
+            45,
+            48,
+            72
+          ],
+          "gold": [
+            51
+          ]
+        },
+        {
+          "id": "e27",
+          "retrieved": [
+            47,
+            54,
+            70,
+            74,
+            75
+          ],
+          "gold": [
+            71
+          ]
+        }
+      ]
+    }
+  ]
+}

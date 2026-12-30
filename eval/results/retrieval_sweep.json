@@ -1,0 +1,112 @@
+{
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "pages": 96,
+  "fact_questions": 24,
+  "results": [
+    {
+      "chunk_size": 400,
+      "chunk_overlap": 80,
+      "k": 3,
+      "mmr": false,
+      "chunks": 584,
+      "hit_at_k": "23/24",
+      "misses": [
+        {
+          "id": "q16",
+          "retrieved": [
+            55,
+            57
+          ],
+          "gold": [
+            56
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 400,
+      "chunk_overlap": 80,
+      "k": 5,
+      "mmr": false,
+      "chunks": 584,
+      "hit_at_k": "24/24",
+      "misses": []
+    },
+    {
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "k": 3,
+      "mmr": false,
+      "chunks": 264,
+      "hit_at_k": "21/24",
+      "misses": [
+        {
+          "id": "q04",
+          "retrieved": [
+            55,
+            80,
+            86
+          ],
+          "gold": [
+            13
+          ]
+        },
+        {
+          "id": "q20",
+          "retrieved": [
+            73,
+            81
+          ],
+          "gold": [
+            75
+          ]
+        },
+        {
+          "id": "q21",
+          "retrieved": [
+            13,
+            44
+          ],
+          "gold": [
+            75
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "k": 5,
+      "mmr": false,
+      "chunks": 264,
+      "hit_at_k": "22/24",
+      "misses": [
+        {
+          "id": "q04",
+          "retrieved": [
+            46,
+            55,
+            74,
+            80,
+            86
+          ],
+          "gold": [
+            13
+          ]
+        },
+        {
+          "id": "q21",
+          "retrieved": [
+            13,
+            43,
+            44,
+            46
+          ],
+          "gold": [
+            75
+          ]
+        }
+      ]
+    }
+  ]
+}

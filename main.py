@@ -11,7 +11,20 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 load_dotenv()
 
 PDF_PATH = "A Handbook on Employee Relations and Labour Laws in India.pdf"
-TOP_K = 3  # passages retrieved per question
+
+# Retrieval settings, overridable by environment variable so a configuration can be
+# evaluated without editing code (see eval/sweep_retrieval.py).
+#
+# The defaults are deliberately the ones behind the published 23 Oct 2026 numbers, even
+# though eval/sweep_retrieval.py finds 400/80 with k=5 scores 24/24 against this grid's
+# 21/24. That gain is +3 questions with none lost, which is McNemar p=0.25 -- and with
+# only 3 baseline failures available to fix, no retrieval change can reach p<0.05 on a
+# 24-question set at all. Changing the default on an unprovable result would mean tuning
+# on the test set. Expand eval/questions.jsonl first, then revisit these.
+TOP_K = int(os.getenv("TOP_K", "3"))                   # passages retrieved per question
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "1000"))
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "200"))
+EMBED_MODEL = os.getenv("EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 
 # LangSmith tracing is optional: switch it on only when a key is provided.
 if os.getenv("LANGCHAIN_API_KEY"):
@@ -22,8 +35,9 @@ if os.getenv("LANGCHAIN_API_KEY"):
 def get_vector_store() -> FAISS:
     """Load the handbook, split it into overlapping chunks and index them (built once per process)."""
     documents = PyPDFLoader(PDF_PATH).load()
-    chunks = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200).split_documents(documents)
-    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    chunks = RecursiveCharacterTextSplitter(chunk_size=CHUNK_SIZE,
+                                            chunk_overlap=CHUNK_OVERLAP).split_documents(documents)
+    embeddings = HuggingFaceEmbeddings(model_name=EMBED_MODEL)
     return FAISS.from_documents(chunks, embeddings)
 
 
